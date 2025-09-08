@@ -1,0 +1,37 @@
+{
+  "name": "mini-ecommerce-api",
+  "version": "1.0.0",
+  "description": "mini ecommerce api using graphql",
+  "homepage": "https://github.com/Mmagdy908/mini-ecommerce-api#readme",
+  "bugs": {
+    "url": "https://github.com/Mmagdy908/mini-ecommerce-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mmagdy908/mini-ecommerce-api.git"
+  },
+  "license": "ISC",
+  "author": "Mohamed Magdy",
+  "main": "src/server.ts",
+  "scripts": {
+    "build": "tsc src/server.ts",
+    "dev": "nodemon src/server.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "graphql": "^16.11.0",
+    "graphql-http": "^1.22.4",
+    "ruru": "^2.0.0-beta.30"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/graphql": "^14.2.3",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^24.3.1",
+    "morgan": "^1.10.1",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}
