@@ -1,0 +1,18 @@
+type Query {
+  products: [Product!]!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  category: String!
+  image: String
+  price: Float!
+  description: String!
+  reviews: [Review!]!
+}
+
+type Review {
+  rating: Float!
+  comment: String
+}
