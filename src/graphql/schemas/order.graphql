@@ -3,6 +3,9 @@ type Query {
 }
 
 type Order {
+  """
+  The order of a customer
+  """
   id: ID!
   items: [OrderItem!]!
   subTotal: Float!

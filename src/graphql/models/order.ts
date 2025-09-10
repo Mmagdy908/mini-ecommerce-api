@@ -13,5 +13,6 @@ export const orders = [
         quantity: 1,
       },
     ],
+    subTotal: 399.99,
   },
 ];

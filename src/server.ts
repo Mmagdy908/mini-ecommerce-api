@@ -4,8 +4,7 @@ import morgan from "morgan";
 import { buildSchema } from "graphql";
 import { createHandler } from "graphql-http/lib/use/express";
 import { typeDefs } from "./graphql/schemas/index.ts";
-import { orders } from "./graphql/models/order.ts";
-import { products } from "./graphql/models/product.ts";
+import { resolvers } from "./graphql/resolvers/index.ts";
 import { makeExecutableSchema } from "@graphql-tools/schema";
 
 import { ruruHTML } from "ruru/server";
@@ -17,7 +16,8 @@ const app = Express();
 if (process.env.ENV == "development") app.use(morgan("dev"));
 
 app.use(Express.json());
-const schema = makeExecutableSchema({ typeDefs });
+
+const schema = makeExecutableSchema({ typeDefs, resolvers });
 // const schema = buildSchema(`
 //   type Query{
 //     orders: [Order!]!
@@ -52,10 +52,10 @@ const schema = makeExecutableSchema({ typeDefs });
 //   }
 //   `);
 
-const root = {
-  orders,
-  products,
-};
+// const root = {
+//   orders,
+//   products,
+// };
 // const root = {
 //   orders: [
 //     {
@@ -100,7 +100,13 @@ app.get("/", (_req, res) => {
   res.end(ruruHTML({ endpoint: "/graphql" }));
 });
 
-app.use("/graphql", createHandler({ schema, rootValue: root }));
+app.use(
+  "/graphql",
+  createHandler({
+    schema,
+    //  rootValue: root
+  })
+);
 
 const port = process.env.PORT || 3000;
 

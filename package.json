@@ -18,6 +18,9 @@
     "dev": "nodemon src/server.ts"
   },
   "dependencies": {
+    "@graphql-tools/graphql-file-loader": "^8.1.1",
+    "@graphql-tools/load-files": "^7.0.1",
+    "@graphql-tools/schema": "^10.0.25",
     "dotenv": "^17.2.2",
     "express": "^5.1.0",
     "graphql": "^16.11.0",
