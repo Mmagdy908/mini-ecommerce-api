@@ -1,5 +1,10 @@
 type Query {
   products: [Product!]!
+  product(id: ID!): Product
+}
+
+type Query {
+  productsByPrice(min: Float!, max: Float!): [Product!]!
 }
 
 type Product {
