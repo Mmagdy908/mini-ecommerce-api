@@ -7,6 +7,18 @@ type Query {
   productsByPrice(min: Float!, max: Float!): [Product!]!
 }
 
+type Mutation {
+  addProduct(
+    id: ID!
+    name: String!
+    category: String!
+    price: Float!
+    description: String!
+  ): Product!
+
+  addProductReview(productId: ID!, rating: Float!, comment: String): Product
+}
+
 type Product {
   id: ID!
   name: String!

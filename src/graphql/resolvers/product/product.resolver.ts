@@ -2,8 +2,10 @@ import {
   getAllProducts,
   getProductById,
   getProductsByPrice,
-} from "../../models/product";
-import { GraphQLResolveInfo } from "graphql";
+  addProduct,
+  addProductReview,
+} from "../../models/product.model.ts";
+import { GraphQLTypeResolver } from "graphql";
 export default {
   Query: {
     products: () => {
@@ -14,6 +16,22 @@ export default {
     },
     productsByPrice: (_: any, args: Record<string, any>) => {
       return getProductsByPrice(args.min, args.max);
+    },
+  },
+
+  Mutation: {
+    addProduct: (_: any, args: Record<string, any>) => {
+      return addProduct(
+        args.id,
+        args.name,
+        args.category,
+        args.price,
+        args.description
+      );
+    },
+
+    addProductReview: (_: any, args: Record<string, any>) => {
+      return addProductReview(args.productId, args.rating, args.comment);
     },
   },
 };
