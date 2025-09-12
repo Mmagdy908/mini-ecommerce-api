@@ -6,21 +6,23 @@ import {
   addProductReview,
 } from "../../models/product.model.ts";
 import { GraphQLTypeResolver } from "graphql";
+import { TObj, TArg } from "../../../types/graphql.types.ts";
+
 export default {
   Query: {
     products: () => {
       return getAllProducts();
     },
-    product: (_: any, args: Record<string, any>) => {
+    product: (_: TObj, args: TArg) => {
       return getProductById(args.id);
     },
-    productsByPrice: (_: any, args: Record<string, any>) => {
+    productsByPrice: (_: TObj, args: TArg) => {
       return getProductsByPrice(args.min, args.max);
     },
   },
 
   Mutation: {
-    addProduct: (_: any, args: Record<string, any>) => {
+    addProduct: (_: TObj, args: TArg) => {
       return addProduct(
         args.id,
         args.name,
@@ -30,7 +32,7 @@ export default {
       );
     },
 
-    addProductReview: (_: any, args: Record<string, any>) => {
+    addProductReview: (_: TObj, args: TArg) => {
       return addProductReview(args.productId, args.rating, args.comment);
     },
   },

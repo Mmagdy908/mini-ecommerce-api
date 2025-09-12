@@ -4,13 +4,13 @@ import { ApolloServer } from "@apollo/server";
 import { expressMiddleware } from "@as-integrations/express5";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 import http from "http";
-
+import { WebSocketServer } from "ws";
+import { useServer } from "graphql-ws/use/ws";
 import { createHandler } from "graphql-http/lib/use/express";
 import { typeDefs } from "./graphql/schemas/index.ts";
 import { resolvers } from "./graphql/resolvers/index.ts";
 import { makeExecutableSchema } from "@graphql-tools/schema";
-
-// const schema = makeExecutableSchema({ typeDefs, resolvers });
+import { TContext } from "./types/graphql.types.ts";
 // const schema = buildSchema(`
 //   type Query{
 //     orders: [Order!]!
@@ -96,17 +96,33 @@ import { makeExecutableSchema } from "@graphql-tools/schema";
 //   })
 // );
 
+const schema = makeExecutableSchema({ typeDefs, resolvers });
+
 async function startServer() {
   const httpServer = http.createServer(app);
 
-  interface MyContext {
-    token?: string;
-  }
+  const wsServer = new WebSocketServer({
+    server: httpServer,
 
-  const server = new ApolloServer<MyContext>({
-    typeDefs,
-    resolvers,
-    plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
+    path: "/api/v1/graphql",
+  });
+
+  const serverCleanup = useServer({ schema }, wsServer);
+
+  const server = new ApolloServer<TContext>({
+    schema,
+    plugins: [
+      ApolloServerPluginDrainHttpServer({ httpServer }),
+      {
+        async serverWillStart() {
+          return {
+            async drainServer() {
+              await serverCleanup.dispose();
+            },
+          };
+        },
+      },
+    ],
   });
 
   await server.start();

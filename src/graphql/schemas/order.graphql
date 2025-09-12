@@ -2,6 +2,19 @@ type Query {
   orders: [Order!]!
 }
 
+type Mutation {
+  addOrder(id: ID!, items: [OrderItemInput!]!): Order!
+}
+
+type Subscription {
+  orderAdded: Order!
+}
+
+input OrderItemInput {
+  productId: ID!
+  quantity: Int!
+}
+
 type Order {
   """
   The order of a customer
